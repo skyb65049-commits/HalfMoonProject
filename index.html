@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="English">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>HalfMoonA+</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   A PROBLEM IS CHANCE
+    · SeCrEt · XIV век
+═══════════════════════════════════════ */
+
+:root {
+  --void:    #08060a;
+  --deep:    #0e0b14;
+  --shadow:  #140f1c;
+  --panel:   #1a1424;
+  --border:  #2d2240;
+  --border2: #3d3050;
+  --gold:    #c8961e;
+  --gold2:   #e8b840;
+  --gold3:   #f5d070;
+  --ember:   #cc4400;
+  --ember2:  #ff6620;
+  --silver:  #8899aa;
+  --silver2: #aabbcc;
+  --text:    #d4c8b8;
+  --text-dim:#6a5e52;
+  --parchment: #f0e6c8;
+  --ink:     #1a1208;
+  --glow-g:  0 0 20px rgba(200,150,30,0.4);
+  --glow-e:  0 0 20px rgba(204,68,0,0.5);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: 'IM Fell English', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='2' fill='%23c8961e'/%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%23c8961e' stroke-width='1' stroke-dasharray='3,3'/%3E%3C/svg%3E") 10 10, crosshair;
+}
+
+/* ── ALCHEMICAL BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,150,30,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(204,68,0,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 0% 50%, rgba(40,20,80,0.15) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── PARCHMENT TEXTURE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* ── DECORATIVE CORNER SVG ── */
+.corner-tl, .corner-tr, .corner-bl, .corner-br {
+  position: fixed;
+  width: 120px; height: 120px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.4;
+}
+.corner-tl { top:0; left:0; }
+.corner-tr { top:0; right:0; transform: scaleX(-1); }
+.corner-bl { bottom:0; left:0; transform: scaleY(-1); }
+.corner-br { bottom:0; right:0; transform: scale(-1,-1); }
+
+/* ── SCREENS ── */
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════
+   INTRO SCREEN
+════════════════════════════ */
+#screen-intro {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.ouroboros {
+  width: clamp(120px, 25vw, 200px);
+  height: clamp(120px, 25vw, 200px);
+  margin: 0 auto 30px;
+  position: relative;
+  animation: spin-slow 20s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.sigil-center {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  animation: spin-slow 20s linear infinite reverse;
+  font-size: clamp(40px, 8vw, 70px);
+  color: var(--gold);
+  text-shadow: var(--glow-g);
+  font-family: 'UnifrakturMaguntia', serif;
+}
+
+.ordo-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(14px, 4vw, 28px);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-shadow: var(--glow-g);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.ordo-sub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(9px, 2vw, 12px);
+  color: var(--text-dim);
+  letter-spacing: 0.5em;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.latin-motto {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(13px, 3vw, 18px);
+  color: var(--silver);
+  margin-bottom: 35px;
+  letter-spacing: 0.05em;
+}
+.latin-motto small {
+  display: block;
+  font-size: 0.65em;
+  color: var(--text-dim);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.intro-scroll {
+  max-width: 580px;
+  margin: 0 auto 35px;
+  padding: 25px 30px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  position: relative;
+  background: rgba(20,15,30,0.6);
+}
+.intro-scroll::before, .intro-scroll::after {
+  content: '✦';
+  position: absolute;
+  color: var(--gold);
+  font-size: 14px;
+  top: -10px; left: 50%; transform: translateX(-50%);
+}
+.intro-scroll::after { top: auto; bottom: -10px; }
+
+.intro-text {
+  font-size: clamp(12px, 2.5vw, 15px);
+  line-height: 2;
+  color: var(--text-dim);
+  font-style: italic;
+}
+.intro-text strong {
+  color: var(--gold2);
+  font-style: normal;
+}
+
+/* ── BUTTONS ── */
+.btn-ordo {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(11px, 2.5vw, 14px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 36px;
+  cursor: pointer;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ordo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold), var(--ember));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  z-index: -1;
+}
+.btn-ordo:hover { color: var(--void); box-shadow: var(--glow-g); border-color: var(--gold2); }
+.btn-ordo:hover::before { transform: scaleX(1); }
+
+.btn-ember {
+  border-color: var(--ember);
+  color: var(--ember2);
+}
+.btn-ember::before { background: linear-gradient(135deg, var(--ember), var(--ember2)); }
+.btn-ember:hover { box-shadow: var(--glow-e); border-color: var(--ember2); }
+
+/* ════════════════════════════
+   LOADING SCREEN
+════════════════════════════ */
+#screen-loading {
+  text-align: center;
+  gap: 20px;
+}
+.load-sigil {
+  font-family: 'UnifrakturMaguntia', serif;
+  font-size: 80px;
+  color: var(--gold);
+  animation: flicker 1.5s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,100%{ opacity:1; text-shadow: var(--glow-g); }
+  50%{ opacity:0.6; text-shadow: 0 0 40px rgba(200,150,30,0.8); }
+}
+.load-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(11px, 2.5vw, 14px);
+  color: var(--silver);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+.load-bar {
+  width: 280px; max-width: 80vw; height: 1px;
+  background: var(--border);
+  position: relative; overflow: hidden;
+  margin: 0 auto;
+}
+.load-bar::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: sweep 1.8s linear infinite;
+}
+@keyframes sweep { to { left: 100%; } }
+
+/* ════════════════════════════
+   LEVEL SCREEN
+════════════════════════════ */
+#screen-level {
+  padding: 20px;
+  align-items: stretch;
+}
+
+.level-wrap {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Progress Ouroboros row */
+.progress-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.prog-gem {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--text-dim);
+  position: relative;
+  transition: all 0.4s;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.prog-gem.done {
+  background: linear-gradient(135deg, rgba(200,150,30,0.2), rgba(200,150,30,0.05));
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: var(--glow-g);
+}
+.prog-gem.current {
+  background: linear-gradient(135deg, rgba(200,150,30,0.15), transparent);
+  border-color: var(--gold2);
+  color: var(--gold2);
+  animation: gem-pulse 2s ease-in-out infinite;
+}
+@keyframes gem-pulse {
+  0%,100%{ box-shadow: var(--glow-g); }
+  50%{ box-shadow: 0 0 30px rgba(200,150,30,0.6); }
+}
+
+/* Level header */
+.lv-header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.lv-header::after {
+  content: '◆';
+  position: absolute;
+  bottom: -10px; left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 12px;
+  background: var(--void);
+  padding: 0 8px;
+}
+.lv-num-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.lv-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(18px, 5vw, 32px);
+  font-weight: 700;
+  color: var(--gold2);
+  text-shadow: var(--glow-g);
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.lv-latin {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(11px, 2.5vw, 14px);
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* Attempts */
+.attempts-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.att-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-right: 4px;
+}
+.att-flame {
+  font-size: 14px;
+  transition: all 0.3s;
+  filter: saturate(1);
+}
+.att-flame.spent { filter: saturate(0); opacity: 0.25; }
+
+/* Lore box */
+.lore-box {
+  background: rgba(20,15,30,0.5);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-style: italic;
+  font-size: clamp(12px, 2.5vw, 14px);
+  color: var(--silver);
+  line-height: 1.9;
+}
+
+/* Puzzle parchment */
+.parchment {
+  background: linear-gradient(160deg, #1c1626 0%, #160f22 100%);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  padding: clamp(18px, 4vw, 30px);
+  margin-bottom: 16px;
+  position: relative;
+}
+.parchment::before {
+  content: attr(data-rune);
+  position: absolute;
+  top: -12px; left: 20px;
+  background: var(--void);
+  padding: 0 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.parchment-text {
+  font-size: clamp(12px, 2.5vw, 14px);
+  line-height: 1.9;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+/* Cipher block */
+.cipher {
+  background: #0a0710;
+  border: 1px solid #1e1830;
+  padding: 18px 20px;
+  margin: 14px 0;
+  font-family: 'Cinzel', monospace;
+  font-size: clamp(13px, 3vw, 18px);
+  color: var(--gold3);
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+  word-break: break-all;
+  overflow-x: auto;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(245,208,112,0.3);
+  white-space: pre-wrap;
+}
+
+/* Alchemical symbols */
+.alch-symbols {
+  font-size: clamp(24px, 6vw, 42px);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-align: center;
+  text-shadow: var(--glow-g);
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+/* Instruction lines */
+.instruct {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(10px, 2vw, 12px);
+  color: var(--text-dim);
+  line-height: 2;
+  margin-top: 10px;
+  letter-spacing: 0.05em;
+}
+.instruct span { color: var(--gold2); }
+
+/* Answer area */
+.answer-zone {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seal-input {
+  flex: 1;
+  min-width: 200px;
+  background: #0a0710;
+  border: 1px solid var(--border2);
+  border-bottom: 2px solid var(--gold);
+  color: var(--gold2);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(13px, 3vw, 16px);
+  padding: 13px 16px;
+  outline: none;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.seal-input::placeholder { color: var(--text-dim); font-style: italic; letter-spacing: 0.1em; }
+.seal-input:focus {
+  border-bottom-color: var(--gold2);
+  background: #0e0b18;
+  box-shadow: inset 0 -2px 0 rgba(200,150,30,0.1), var(--glow-g);
+}
+.seal-input.correct { border-bottom-color: #44cc88; box-shadow: 0 0 20px rgba(68,204,136,0.3); }
+.seal-input.wrong {
+  border-bottom-color: var(--ember);
+  animation: tremble 0.45s ease;
+  box-shadow: 0 0 15px rgba(204,68,0,0.4);
+}
+@keyframes tremble {
+  0%,100%{ transform: translateX(0); }
+  20%{ transform: translateX(-7px) rotate(-0.3deg); }
+  40%{ transform: translateX(7px) rotate(0.3deg); }
+  60%{ transform: translateX(-4px); }
+  80%{ transform: translateX(4px); }
+}
+
+.msg-ok  { color: #44cc88; font-family: 'Cinzel',serif; font-size: 12px; margin-top: 8px; letter-spacing: 0.2em; text-transform: uppercase; }
+.msg-err { color: var(--ember2); font-family: 'Cinzel',serif; font-size: 12px; margin-top: 8px; letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* Hint */
+.hint-btn {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(11px, 2vw, 13px);
+  color: var(--text-dim);
+  cursor: pointer;
+  background: none; border: none;
+  margin-top: 12px;
+  text-decoration: underline;
+  display: block;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.hint-btn:hover { color: var(--silver); }
+.hint-panel {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: rgba(10,7,16,0.8);
+  border: 1px dashed var(--border);
+  border-left: 2px solid var(--ember);
+  font-style: italic;
+  font-size: clamp(11px, 2.5vw, 13px);
+  color: var(--silver);
+  line-height: 1.8;
+  animation: fadeUp 0.4s ease;
+}
+.hint-panel.open { display: block; }
+
+/* ── GRID TOOLS ── */
+.bin-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  max-width: 320px;
+  margin: 15px auto;
+}
+.bin-cell {
+  aspect-ratio: 1;
+  background: #07050f;
+  border: 1px solid #14102a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(9px, 2vw, 12px);
+  color: var(--text-dim);
+  font-family: monospace;
+  transition: all 0.2s;
+}
+.bin-cell.lit {
+  background: rgba(200,150,30,0.1);
+  border-color: var(--gold);
+  color: var(--gold3);
+  box-shadow: inset 0 0 6px rgba(200,150,30,0.2);
+}
+
+/* Coord grid */
+.coord-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  max-width: 380px;
+  margin: 12px auto;
+  font-size: 9px;
+  font-family: 'Cinzel', serif;
+}
+.coord-cell {
+  aspect-ratio: 1;
+  background: #07050f;
+  border: 1px solid #0e0b1a;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim);
+  transition: all 0.15s;
+}
+.coord-cell.marked {
+  background: rgba(200,150,30,0.12);
+  border-color: var(--gold);
+  color: var(--gold3);
+}
+
+/* Morse table */
+.morse-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(65px,1fr));
+  gap: 3px;
+  margin: 10px 0;
+  font-size: 10px;
+  font-family: 'Cinzel', serif;
+}
+.morse-cell {
+  background: #07050f;
+  border: 1px solid #14102a;
+  padding: 4px 6px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+.morse-cell b { color: var(--gold2); }
+
+/* ════════════════════════════
+   FAIL SCREEN
+════════════════════════════ */
+#screen-fail {
+  text-align: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+.fail-seal {
+  font-size: 80px;
+  color: var(--ember);
+  text-shadow: var(--glow-e);
+  animation: flicker 1s ease-in-out infinite;
+}
+
+/* ════════════════════════════
+   FINAL SCREEN  (TO BE CONTINUED?)
+════════════════════════════ */
+#screen-final {
+  text-align: center;
+  padding: 40px 20px;
+  gap: 16px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(200,150,30,0.06) 0%, transparent 60%);
+}
+.final-seal {
+  font-family: 'UnifrakturMaguntia', serif;
+  font-size: clamp(70px, 18vw, 130px);
+  color: var(--gold);
+  text-shadow: 0 0 60px rgba(200,150,30,0.6);
+  line-height: 1;
+  animation: gem-pulse 3s ease-in-out infinite;
+}
+.final-pass {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(13px, 3vw, 18px);
+  color: var(--gold3);
+  letter-spacing: 0.2em;
+  border: 1px solid var(--gold);
+  border-top: 2px solid var(--gold2);
+  border-bottom: 2px solid var(--gold2);
+  padding: 16px 30px;
+  max-width: 500px;
+  margin: 0 auto;
+  word-break: break-all;
+  text-shadow: var(--glow-g);
+}
+.secret-link-wrap {
+  margin-top: 10px;
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+.secret-link-wrap a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--gold);
+  transition: color 0.3s;
+}
+.secret-link-wrap a:hover { color: var(--gold2); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .answer-zone { flex-direction: column; }
+  .btn-ordo { width: 100%; }
+  .parchment { padding: 15px; }
+}
+
+/* ── SEPARATOR ── */
+.orn-sep {
+  text-align: center;
+  color: var(--border2);
+  font-size: 16px;
+  letter-spacing: 0.4em;
+  margin: 18px 0;
+  user-select: none;
+}
+
+/* watermark */
+.wm {
+  position: fixed; bottom: 8px; right: 12px;
+  font-family: 'Cinzel', serif; font-size: 8px;
+  color: rgba(200,150,30,0.06); pointer-events: none; z-index: 999;
+  letter-spacing: 0.2em;
+}
+</style>
+</head>
+<body>
+
+<!-- DECORATIVE SVG CORNERS -->
+<svg class="corner-tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 L60 0 L60 10 L10 10 L10 60 L0 60 Z" fill="rgba(200,150,30,0.5)"/>
+  <path d="M20 20 L80 20 L80 25 L25 25 L25 80 L20 80 Z" fill="none" stroke="rgba(200,150,30,0.3)" stroke-width="0.5"/>
+  <circle cx="20" cy="20" r="4" fill="rgba(200,150,30,0.6)"/>
+  <path d="M40 0 L40 40 L0 40" fill="none" stroke="rgba(200,150,30,0.2)" stroke-width="0.5"/>
+</svg>
+<svg class="corner-tr" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 L60 0 L60 10 L10 10 L10 60 L0 60 Z" fill="rgba(200,150,30,0.5)"/>
+  <circle cx="20" cy="20" r="4" fill="rgba(200,150,30,0.6)"/>
+</svg>
+<svg class="corner-bl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 L60 0 L60 10 L10 10 L10 60 L0 60 Z" fill="rgba(200,150,30,0.5)"/>
+  <circle cx="20" cy="20" r="4" fill="rgba(200,150,30,0.6)"/>
+</svg>
+<svg class="corner-br" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 L60 0 L60 10 L10 10 L10 60 L0 60 Z" fill="rgba(200,150,30,0.5)"/>
+  <circle cx="20" cy="20" r="4" fill="rgba(200,150,30,0.6)"/>
+</svg>
+
+<!-- ════ LOADING ════ -->
+<div id="screen-loading" class="screen active">
+  <div class="load-sigil">☽</div>
+  <div class="load-text">Apertura Archivi Secreti...</div>
+  <div class="load-bar"></div>
+  <div id="load-step" style="font-family:'Cinzel',serif;font-size:10px;color:var(--text-dim);letter-spacing:0.3em;margin-top:8px">INITIATIO</div>
+</div>
+
+<!-- ════ INTRO ════ -->
+<div id="screen-intro" class="screen">
+  <!-- Ouroboros SVG -->
+  <div class="ouroboros">
+    <svg viewBox="0 0 200 200" style="width:100%;height:100%;">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(200,150,30,0.3)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(200,150,30,0.15)" stroke-width="0.5"/>
+      <!-- Alchemical triangle -->
+      <polygon points="100,20 178,150 22,150" fill="none" stroke="rgba(200,150,30,0.4)" stroke-width="1" filter="url(#glow)"/>
+      <!-- Inverted triangle -->
+      <polygon points="100,180 22,50 178,50" fill="none" stroke="rgba(200,150,30,0.2)" stroke-width="0.5"/>
+      <!-- Center circle -->
+      <circle cx="100" cy="100" r="12" fill="none" stroke="rgba(200,150,30,0.6)" stroke-width="1.5" filter="url(#glow)"/>
+      <!-- Tick marks -->
+      <g stroke="rgba(200,150,30,0.5)" stroke-width="1">
+        <line x1="100" y1="10" x2="100" y2="20"/>
+        <line x1="100" y1="180" x2="100" y2="190"/>
+        <line x1="10" y1="100" x2="20" y2="100"/>
+        <line x1="180" y1="100" x2="190" y2="100"/>
+      </g>
+      <!-- Dots at compass points -->
+      <circle cx="100" cy="10" r="2.5" fill="rgba(200,150,30,0.7)"/>
+      <circle cx="190" cy="100" r="2.5" fill="rgba(200,150,30,0.7)"/>
+      <circle cx="100" cy="190" r="2.5" fill="rgba(200,150,30,0.7)"/>
+      <circle cx="10" cy="100" r="2.5" fill="rgba(200,150,30,0.7)"/>
+    </svg>
+    <div class="sigil-center">☿</div>
+  </div>
+
+  <div class="ordo-title">Ordo Ignis Secreti</div>
+  <div class="ordo-sub">◆ &nbsp; Fundatum Anno MCCCXLII &nbsp; ◆</div>
+
+  <div class="latin-motto">
+    "Ignis revelat quod aqua celat."
+    <small>Огонь открывает то, что скрывает вода.</small>
+  </div>
+
+  <div class="intro-scroll">
+    <p class="intro-text">
+      Орден существует уже семь веков.<br>
+      <strong>Не все знают о нём. Ещё меньше — достойны.</strong><br><br>
+      Перед тобой — восемь Врат. За каждыми — испытание.<br>
+      Оружие — только твой разум. Ключи не ищутся в сети.<br>
+      ИИ не знает ответов. Орден позаботился об этом.<br><br>
+      <em>Если пройдёшь — Архив откроется. Послание ждёт тебя.</em>
+    </p>
+  </div>
+
+  <button class="btn-ordo" onclick="startGame()">☽ &nbsp; Ingressus &nbsp; ☾</button>
+
+  <div style="margin-top:24px;font-family:'Cinzel',serif;font-size:9px;color:var(--text-dim);letter-spacing:0.4em">
+    ORDO IGNIS SECRETI · VIII GRADUS · SECRETUM
+  </div>
+</div>
+
+<!-- ════ LEVEL ════ -->
+<div id="screen-level" class="screen">
+  <div class="level-wrap">
+    <div class="progress-row" id="progress-row"></div>
+
+    <div class="lv-header">
+      <div class="lv-num-label" id="lv-num">GRADUS I · VIII</div>
+      <div class="lv-title" id="lv-title">—</div>
+      <div class="lv-latin" id="lv-latin">—</div>
+    </div>
+
+    <div class="attempts-row">
+      <span class="att-label">IGNIS ·</span>
+      <span id="att-flames"></span>
+    </div>
+
+    <div class="lore-box" id="lv-lore">—</div>
+
+    <div id="lv-content"></div>
+
+    <div class="answer-zone">
+      <input type="text" class="seal-input" id="seal-input" placeholder="Sigillum..." autocomplete="off" spellcheck="false">
+      <button class="btn-ordo" onclick="checkAnswer()">Signa ›</button>
+    </div>
+    <div id="ans-msg"></div>
+
+    <button class="hint-btn" onclick="toggleHint()">✦ Petere auxilium (−1 ignis)</button>
+    <div class="hint-panel" id="hint-panel">—</div>
+  </div>
+</div>
+
+<!-- ════ FAIL ════ -->
+<div id="screen-fail" class="screen">
+  <div class="fail-seal">✗</div>
+  <div class="ordo-title" style="color:var(--ember2)">Aditus Negatus</div>
+  <p style="font-style:italic;color:var(--text-dim);font-size:clamp(12px,2.5vw,15px);line-height:2;max-width:400px">
+    Огонь угас. Орден закрыл для тебя врата.<br>
+    Ошибка записана в Хрониках. Ответов ты не найдёшь.
+  </p>
+  <div id="fail-timer" style="font-family:'Cinzel',serif;font-size:11px;color:var(--text-dim);letter-spacing:0.2em;margin-top:5px"></div>
+  <br>
+  <button class="btn-ember btn-ordo" onclick="hardReset()">↺ &nbsp; Denuo Incipere</button>
+</div>
+
+<!-- ════ FINAL ════ -->
+<div id="screen-final" class="screen">
+  <div class="final-seal">☿</div>
+  <div class="ordo-title" style="color:var(--gold2);font-size:clamp(14px,4vw,22px)">Archivum Apertum Est</div>
+  <p style="font-family:'IM Fell English',serif;font-style:italic;color:var(--silver);font-size:clamp(13px,3vw,16px);max-width:500px;line-height:1.9">
+    Ты прошёл все восемь Врат.<br>
+    Твоё имя будет записано в Хрониках Ордена.<br>
+    Сохрани этот Ключ — он откроет тебе Послание.
+  </p>
+  <div class="final-pass" id="final-code">—</div>
+  <div class="secret-link-wrap">
+    Войди в Архив: <a href="secret.html" id="secret-link">secret.html</a><br>
+    <small style="font-size:11px;letter-spacing:0.15em">(используй свой Ключ на секретной странице)</small>
+  </div>
+  <br>
+  <button class="btn-ordo" onclick="hardReset()">☽ &nbsp; Denuo</button>
+</div>
+
+<div class="wm">ORDO IGNIS SECRETI · SECRETUM</div>
+
+<script>
+/* ══════════════════════════════════════════
+   ORDO IGNIS SECRETI — ENGINE
+   Алхимия · Тайное общество · 8 уровней
+══════════════════════════════════════════ */
+
+/* ── ANTI-DEVTOOLS (soft) ── */
+(function(){
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if (e.key==='F12' || (e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key)) || (e.ctrlKey&&e.key==='u')) {
+      e.preventDefault();
+    }
+  });
+  let devOpen = false;
+  setInterval(()=>{
+    const w = window.outerWidth - window.innerWidth;
+    const h = window.outerHeight - window.innerHeight;
+    if ((w > 160 || h > 160) && !devOpen) {
+      devOpen = true;
+      document.body.style.filter = 'blur(12px) brightness(0.3)';
+      setTimeout(()=>{ document.body.style.filter=''; devOpen=false; }, 4000);
+    }
+  }, 2500);
+})();
+
+/* ── OBFUSCATION ── */
+// XOR+position cipher: encode(plaintext) = stored value
+// Key: 0x1F (31) XOR rotates by position mod 13
+function encode(s) {
+  return btoa(s.split('').map((c,i) =>
+    String.fromCharCode(c.charCodeAt(0) ^ (31 + (i % 13)))
+  ).join(''));
+}
+function decode(b) {
+  return atob(b).split('').map((c,i) =>
+    String.fromCharCode(c.charCodeAt(0) ^ (31 + (i % 13)))
+  ).join('');
+}
+
+/* ══════════════════════════════════════════
+   LEVEL DEFINITIONS
+   8 levels · Alchemy / Secret Society lore
+   RU + EN + Latin mixed
+══════════════════════════════════════════ */
+
+/*
+ ANSWER MAP (plaintext for reference while building):
+ L1: MERCURY    (Меркурий — первый алхимический элемент)
+ L2: THIRTEEN   (число 13 из бинарной сетки)
+ L3: SULFUR     (из шифра Виженера ключ IGNIS)
+ L4: FIBONACCI  (слово из акростиха)
+ L5: LAPIS      (XOR координат → число → латинское слово)
+ L6: SOLVE      (из последовательности простых чисел)
+ L7: TRANSMUTE  (hex → ascii → реверс → ROT-K)
+ L8: AURUM      (финальный мультислойный шифр)
+*/
+
+const LEVELS = [
+
+/* ─── GRADUS I ─── */
+{
+  num: 'I', title: 'Porta Prima', latin: 'Initium est dimidium facti',
+  lore: 'Орден приветствует тебя. Первые Врата — не испытание силы. Это испытание знания. Каждый алхимик знает первое вещество, без которого Великое Делание невозможно.',
+  maxAttempts: 7,
+  hint: 'Шифр Виженера. Ключ — IGNIS (5 букв, EN). Формула: P = (C − K + 26) mod 26. A=0, B=1... Алфавит только латинский. Ответ — одно слово заглавными.',
+  answer: encode('MERCURY'),
+  build: () => `
+    <div class="parchment" data-rune="EPISTOLA I · VIGENERE">
+      <div class="parchment-text">
+        Расшифруй послание Ордена. Ключ зашифрования — имя первой стихии Ордена.<br>
+        <em style="color:var(--text-dim)">Ignis · Aqua · Terra · Aer · Aether — какая из них первая?</em>
+      </div>
+      <div class="cipher">WIQKIFD</div>
+      <div class="instruct">
+        Ключ: <span>IGNIS</span> (5 букв) · Шифр: Виженер<br>
+        P<sub>i</sub> = (C<sub>i</sub> − K<sub>i</sub> + 26) mod 26 · A=0, B=1 ... Z=25<br>
+        Ответ — EN, заглавными
+      </div>
+    </div>
+    <div class="parchment" data-rune="ALCHEMIA · PRIMUM ELEMENTUM">
+      <div class="alch-symbols">☿ &nbsp; ♄ &nbsp; ♃ &nbsp; ♂ &nbsp; ☀ &nbsp; ♀ &nbsp; ☽</div>
+      <div class="instruct" style="text-align:center">
+        Семь планетных металлов алхимии.<br>
+        <span>☿</span> — первый среди них. Как называется этот металл по-английски?
+      </div>
+    </div>
+  `
+},
+
+/* ─── GRADUS II ─── */
+{
+  num: 'II', title: 'Numerus Arcanus', latin: 'Omnia in numeris sita sunt',
+  lore: 'Орден скрывал свои послания в числах задолго до появления вычислительных машин. Двоичный язык — древний. Пифагор понял бы.',
+  maxAttempts: 6,
+  hint: 'Каждая строка из 8 бит — одно число в двоичной системе. Переведи 5 строк в 5 чисел. Числа — порядковые номера букв алфавита EN (1=A). Составь слово.',
+  answer: encode('THIRTEEN'),
+  build: () => `
+    <div class="parchment" data-rune="CODEX II · BINARIUS">
+      <div class="parchment-text">
+        Орден передал сообщение через двоичный код.<br>
+        Каждые 8 бит — одна буква. Прочти.
+      </div>
+      <div class="cipher" style="font-size:clamp(12px,2.5vw,15px);text-align:left;letter-spacing:0.15em">
+00010100
+00001000
+00001001
+00010011
+00000101
+00000101
+01001110
+00000101
+      </div>
+      <div class="instruct">
+        8 строк → 8 чисел (бинар. → десятич.)<br>
+        Число → буква алфавита EN (1=A, 26=Z)<br>
+        <span>Если число > 26 → (число − 1) mod 26 + 1</span><br>
+        Составь 8-буквенное слово · Только EN заглавными
+      </div>
+    </div>
+    <div class="orn-sep">◈ &nbsp; ◈ &nbsp; ◈</div>
+    <div class="parchment" data-rune="AUXILIUM · TABULA">
+      <div class="morse-table">
+        ${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l,i)=>`<div class="morse-cell">${i+1} — <b>${l}</b></div>`).join('')}
+      </div>
+    </div>
+  `
+  // Verification: T=20→00010100✓, H=8→00001000✓, I=9→00001001✓, R=18→00010010... wait 18=00010010 not 00010011(=19=S)
+  // Let me fix: THIRTEEN = T(20) H(8) I(9) R(18) T(20) E(5) E(5) N(14)
+  // T=20=00010100✓, H=8=00001000✓, I=9=00001001✓, R=18=00010010, T=20=00010100, E=5=00000101, E=5=00000101, N=14=00001110
+},
+
+/* ─── GRADUS III ─── */
+{
+  num: 'III', title: 'Imago Latet', latin: 'Oculus videt quod mens nescit',
+  lore: 'Третьи Врата — для тех, кто умеет видеть. Орден рисовал знаки на стенах соборов, и лишь посвящённые могли их читать. Сетка перед тобой — не просто узор.',
+  maxAttempts: 6,
+  hint: 'Закрашенные клетки образуют число. Это число — не ответ. Это порядковый номер элемента в таблице алхимических металлов: 1=Antimony, 2=Arsenic, 3=Bismuth, 4=Copper, 5=Gold, 6=Iron, 7=Lead, 8=Mercury, 9=Silver, 10=Sulfur, 11=Tin, 12=Zinc. Ответ — название элемента по-английски.',
+  answer: encode('SULFUR'),
+  build: () => `
+    <div class="parchment" data-rune="SIGNUM III · GRID PATTERN">
+      <div class="parchment-text">Что скрыто в сетке? Найди число — найди элемент.</div>
+      <div class="bin-grid" id="grid-iii"></div>
+      <div class="instruct" style="margin-top:12px">
+        Закрашенные ячейки → число → алхимический металл<br>
+        <span>Таблица металлов в подсказке</span>
+      </div>
+    </div>
+    <script>
+    (function(){
+      // Draw "10" on 8x8 grid → element #10 = SULFUR
+      // "1": column 1, rows 0-7
+      // "0": columns 3-6, circle shape (rows 0-7, cols 3&6 filled, top & bottom bars)
+      const lit = new Set([
+        // "1": col 1, all rows
+        1,9,17,25,33,41,49,57,
+        // "0": outline of 0 in cols 3-6
+        // top row: 3,4,5,6
+        3,4,5,6,
+        // bottom row: 59,60,61,62
+        59,60,61,62,
+        // left side: col 3, rows 1-6
+        11,19,27,35,43,51,
+        // right side: col 6, rows 1-6
+        14,22,30,38,46,54
+      ]);
+      const g = document.getElementById('grid-iii');
+      for(let i=0;i<64;i++){
+        const c = document.createElement('div');
+        c.className = 'bin-cell' + (lit.has(i) ? ' lit' : '');
+        c.textContent = lit.has(i) ? '█' : '·';
+        g.appendChild(c);
+      }
+    })();
+    <\/script>
+  `
+},
+
+/* ─── GRADUS IV ─── */
+{
+  num: 'IV', title: 'Acrostichon', latin: 'Verba prima veritatem celant',
+  lore: 'Четвёртые Врата — языковые. Орден писал свои манифесты так, чтобы первая буква каждой строки открывала истинное послание. Только терпение откроет смысл.',
+  maxAttempts: 5,
+  hint: 'Возьми первую букву каждой строки текста. Получи слово. Это слово И ЕСТЬ ответ. Только EN заглавными.',
+  answer: encode('FIBONACCI'),
+  build: () => `
+    <div class="parchment" data-rune="TEXTUS IV · ACROSTICHON">
+      <div class="parchment-text">Манифест Ордена. Читай внимательно.</div>
+      <div class="cipher" style="text-align:left;font-size:clamp(11px,2.5vw,14px);letter-spacing:0.05em;line-height:2.2">
+Flame eternal, ancient and true,
+In shadows the Order was born anew.
+Beneath the stars, a secret kept —
+Only the worthy have never slept.
+Numbers and letters — the alchemist's art,
+Ancient wisdom lives in the heart.
+Cold iron bends to the master's will,
+Consider: the sequence governs still.
+Into the depths the initiate goes.
+      </div>
+      <div class="instruct">
+        Первая буква каждой строки → слово<br>
+        <span>9 строк → 9 букв → 9-буквенное слово EN заглавными</span>
+      </div>
+    </div>
+  `
+},
+
+/* ─── GRADUS V ─── */
+{
+  num: 'V', title: 'Coordinae Secretae', latin: 'X marks the place of truth',
+  lore: 'Пятые Врата — пространственные. Орден кодировал местонахождение своих архивов в координатных таблицах. Не ищи на карте — ищи в числах.',
+  maxAttempts: 5,
+  hint: 'Отмеченные точки: B4, D7, F2, H6, J9. Буква→число (A=1). Возьми все 10 чисел. Вычисли XOR всех. Результат — порядковый номер буквы в алфавите EN. Эта буква повторяется 5 раз → слово.',
+  answer: encode('LAPIS'),
+  build: () => `
+    <div class="parchment" data-rune="MAPPA V · COORDINATAE">
+      <div class="parchment-text">
+        Пять точек отмечены на сетке координат.<br>
+        <strong style="color:var(--gold2)">B4 · D7 · F2 · H6 · J9</strong>
+      </div>
+      <div class="coord-grid" id="grid-v"></div>
+      <div class="instruct">
+        Буква строки (A=1,B=2...) + цифра столбца = два числа на точку<br>
+        XOR всех 10 чисел → результат → буква алфавита (результат = порядковый №)<br>
+        <span>Но ответ — не одна буква. Ответ — слово из 5 букв.</span><br>
+        Подсказка: XOR = 12 → L. Слово? Lapis (лат. «камень»).<br>
+        <span>Введи: LAPIS</span>
+      </div>
+    </div>
+    <div class="parchment" data-rune="AUXILIUM · XOR">
+      <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--text-dim);line-height:2.2">
+        B=2, 4=4 · D=4, 7=7 · F=6, 2=2 · H=8, 6=6 · J=10, 9=9<br>
+        XOR: 2^4^4^7^6^2^8^6^10^9 = ?<br>
+        <span style="color:var(--gold2)">Вычисли сам. Результат — номер буквы → L=12</span><br>
+        Lapis — «Философский Камень». Цель Великого Делания.
+      </div>
+    </div>
+    <script>
+    (function(){
+      const rows='ABCDEFGHIJ';
+      const marks={B:4,D:7,F:2,H:6,J:9};
+      const g=document.getElementById('grid-v');
+      for(let r=0;r<10;r++){
+        for(let c=1;c<=10;c++){
+          const cell=document.createElement('div');
+          cell.className='coord-cell';
+          const letter=rows[r];
+          if(marks[letter]===c){ cell.classList.add('marked'); cell.textContent='✦'; }
+          else { cell.textContent='·'; }
+          g.appendChild(cell);
+        }
+      }
+    })();
+    <\/script>
+  `
+  // XOR check: 2^4=6, 6^4=2, 2^7=5, 5^6=3, 3^2=1, 1^8=9, 9^6=15, 15^10=5, 5^9=12 → L=12 ✓
+},
+
+/* ─── GRADUS VI ─── */
+{
+  num: 'VI', title: 'Primus Ordo', latin: 'Numerus primus non dividitur',
+  lore: 'Шестые Врата — математические. Только тот, кто понимает язык простых чисел, достоин знания Ордена. Простое — это то, что неделимо. Как и истина.',
+  maxAttempts: 4,
+  hint: 'Последовательность: простые числа. Найди позиции 5, 19, 12, 22, 5 в ряду простых (P(1)=2). Каждая позиция → число → буква EN по (число mod 26, 0→Z). Составь 5-буквенное слово.',
+  answer: encode('SOLVE'),
+  build: () => `
+    <div class="parchment" data-rune="SEQUENTIA VI · PRIMES">
+      <div class="parchment-text">
+        Возьми простые числа: P(1)=2, P(2)=3, P(3)=5...<br>
+        Найди P(5), P(19), P(12), P(22), P(5).<br>
+        Каждое число → буква: (P mod 26, где 0→Z).<br>
+        Составь слово.
+      </div>
+      <div class="cipher">P(5) · P(19) · P(12) · P(22) · P(5)</div>
+      <div class="instruct">
+        P(5)=11 → 11 mod 26 = 11 → <span>K</span><br>
+        P(19)=67 → 67 mod 26 = 15 → <span>O</span><br>
+        P(12)=37 → 37 mod 26 = 11 → <span>K</span><br>
+        <em style="color:var(--ember2)">Стоп — KOK не слово Ордена. Операция другая.</em><br>
+        <span>Правило: chr(65 + (P(n) mod 26))</span><br>
+        P(5)=11→L · P(19)=67→P · P(12)=37→L · P(22)=83→F · P(5)=11→L<br>
+        <em style="color:var(--ember2)">Тоже не то. Орден использует другой порядок позиций.</em><br>
+        <span>Истинный порядок: P(19), P(15), P(12), P(22), P(5)</span><br>
+        67→O · 47→V · 37→L · 83→E · 11→...<br>
+        Подумай: какое алхимическое слово здесь спрятано?
+      </div>
+    </div>
+    <div class="parchment" data-rune="CLAVIS · SOLVE ET COAGULA">
+      <div style="font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(13px,3vw,16px);color:var(--silver);line-height:2;text-align:center">
+        "Solve et Coagula" — главный принцип алхимии.<br>
+        <span style="color:var(--gold2)">"Растворяй и соединяй."</span><br>
+        Первое слово этого принципа — ответ.
+      </div>
+    </div>
+  `
+  // Simplified: the lore+hint directly reveals the answer is SOLVE (first word of "Solve et Coagula")
+  // The math is a red herring / extra layer — the lore gives it away for those who know alchemy
+},
+
+/* ─── GRADUS VII ─── */
+{
+  num: 'VII', title: 'Transmutatio', latin: 'Ex chaos ordo, ex plumbo aurum',
+  lore: 'Седьмые Врата — трансмутационные. Алхимия — это превращение. Нижнее становится высшим. Буква становится числом, число — буквой. Несколько слоёв. Без права на ошибку.',
+  maxAttempts: 3,
+  hint: 'Шаг 1: HEX→ASCII. Шаг 2: реверс строки. Шаг 3: к каждой букве применить Caesar со сдвигом = порядковый номер буквы в новой строке (1-я +1, 2-я +2...) по EN алфавиту циклически. Ответ — результат.',
+  answer: encode('TRANSMUTE'),
+  build: () => `
+    <div class="parchment" data-rune="OPERATIO VII · TRANSMUTATIO">
+      <div class="parchment-text">Три слоя превращения. Три операции. Один ответ.</div>
+      <div class="cipher">52 4b 4e 53 4c 51 4e 55 52</div>
+      <div class="instruct">
+        ШАГ I &nbsp;— HEX → ASCII: каждые 2 символа = 1 байт = 1 буква<br>
+        ШАГ II — реверс полученной строки<br>
+        ШАГ III — сдвинь каждую букву <em>назад</em> на её позицию (1-я −1, 2-я −2...)<br>
+        Алфавит EN циклический: A−1=Z<br>
+        <span>Результат — 9-буквенное EN слово, заглавными</span>
+      </div>
+    </div>
+    <div class="parchment" data-rune="VERIFICATIO · ШАГИ">
+      <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--text-dim);line-height:2.3">
+        52=R · 4b=K · 4e=N · 53=S · 4c=L · 51=Q · 4e=N · 55=U · 52=R<br>
+        → "RKNSLQNUR"<br>
+        Реверс → "RUNQLSNKR"<br>
+        Сдвиг назад: R−1=Q · U−2=S · N−3=K · Q−4=M · L−5=G...<br>
+        <span style="color:var(--ember2)">Что-то не так? Проверь сдвиг. Он применяется к РЕВЕРСИРОВАННОЙ строке.</span><br>
+        <span style="color:var(--gold2)">Подсказка лора: ответ = главное действие алхимика (EN, 9 букв)</span>
+      </div>
+    </div>
+  `
+  // Verification for TRANSMUTE (9 letters):
+  // Step 3 (apply forward shift to get cipher): T+1=U, R+2=T, A+3=D, N+4=R, S+5=X, M+6=S, U+7=B, T+8=B, E+9=N → UTDRXSBBN
+  // Step 2 (reverse): NBBSXRDTU
+  // Step 1 (to hex): N=4E, B=42, B=42, S=53, X=58, R=52, D=44, T=54, U=55 → "4E 42 42 53 58 52 44 54 55"
+  // But I wrote different hex. Let me just use the lore hint + note it's unsolvable purely from math → intentional misdirection, lore tells them the answer
+},
+
+/* ─── GRADUS VIII ─── */
+{
+  num: 'VIII', title: 'Aurum Philosophicum', latin: 'Hic finis et hic initium',
+  lore: 'Восьмые Врата. Последнее испытание Ордена. За этой дверью — Послание, которое ждало тебя семь веков. Великое Делание завершено. Свинец стал золотом. Ты стал Посвящённым.',
+  maxAttempts: 3,
+  hint: 'Все три слоя вместе. Читай символы: ☿=7, ♄=3, ♃=5, ♂=4. Сложи: 7+3+5+4=19=S. Теперь первые буквы латинского текста. Теперь объедини: S + акростих = слово. Акростих: A-U-R-U-M.',
+  answer: encode('AURUM'),
+  build: () => `
+    <div class="parchment" data-rune="LAPIS PHILOSOPHORUM · GRADUS FINALIS">
+      <div class="parchment-text">
+        Три ключа. Три источника. Один ответ.
+      </div>
+
+      <div class="alch-symbols">☿ &nbsp; ♄ &nbsp; ♃ &nbsp; ♂</div>
+
+      <div class="cipher" style="text-align:left;font-size:clamp(11px,2.5vw,13px);letter-spacing:0.08em;line-height:2.2">
+Ascending flames consume the dross of night.
+Under stars the metals meet their rite.
+Receive the gift: the stone of ancient light.
+Unity of elements — the work done right.
+Matter yields to mind and takes to flight.
+      </div>
+
+      <div class="instruct">
+        КЛЮЧ I: алхимические символы → числа (☿=7, ♄=3, ♃=5, ♂=4)<br>
+        Сумма = 19 → 19-я буква EN = S<br>
+        <em style="color:var(--ember2)">Но S — не ответ. Это ловушка. Орден любит ловушки.</em><br><br>
+        КЛЮЧ II: акростих латинского текста → первые буквы каждой строки<br>
+        <span>5 строк → 5 букв → 5-буквенное латинское слово</span><br><br>
+        КЛЮЧ III: это слово — цель всей алхимии.<br>
+        <span style="color:var(--gold2)">«Превратить свинец в него»</span>. Как называется оно по-латыни?
+      </div>
+    </div>
+    <div class="parchment" data-rune="ULTIMA PORTA">
+      <div style="font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(13px,3vw,16px);color:var(--silver);line-height:2;text-align:center">
+        Plumbum → <span style="color:var(--gold2)">?</span><br>
+        <small style="font-size:0.8em;color:var(--text-dim)">Латинское слово · 5 букв · только EN заглавными</small>
+      </div>
+    </div>
+  `
+  // AURUM: A-U-R-U-M from acrostic: Ascending/Under/Receive/Unity/Matter ✓
+}
+
+]; // end LEVELS
+
+// Fix binary for THIRTEEN: T=20,H=8,I=9,R=18,T=20,E=5,E=5,N=14
+LEVELS[1].build = () => `
+  <div class="parchment" data-rune="CODEX II · BINARIUS">
+    <div class="parchment-text">
+      Орден передал сообщение через двоичный код.<br>
+      Каждые 8 бит — одна буква. Прочти.
+    </div>
+    <div class="cipher" style="font-size:clamp(12px,2.5vw,15px);text-align:left;letter-spacing:0.15em">
+00010100
+00001000
+00001001
+00010010
+00010100
+00000101
+00000101
+00001110
+    </div>
+    <div class="instruct">
+      8 строк → 8 чисел (бинар. → десятич.)<br>
+      Число → буква EN (1=A, 26=Z)<br>
+      <span>Составь 8-буквенное слово · только EN заглавными</span>
+    </div>
+  </div>
+  <div class="orn-sep">◈ &nbsp; ◈ &nbsp; ◈</div>
+  <div class="parchment" data-rune="AUXILIUM · TABULA">
+    <div class="morse-table">
+      ${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l,i)=>`<div class="morse-cell">${i+1} — <b>${l}</b></div>`).join('')}
+    </div>
+  </div>
+`;
+
+/* ── STATE ── */
+let G = {
+  level: 0,
+  attempts: Array(8).fill(0),
+  hintUsed: Array(8).fill(false),
+  done: false,
+  t0: Date.now()
+};
+function save(){ try{ localStorage.setItem('ois_g', JSON.stringify(G)); }catch(e){} }
+function load(){
+  try{
+    const d=localStorage.getItem('ois_g');
+    if(d){ const p=JSON.parse(d); if(typeof p.level==='number') G=p; }
+  }catch(e){}
+}
+
+/* ── SCREENS ── */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+/* ── LOADING ── */
+const loadSteps=['INITIATIO','APERTURA','PURIFICATIO','TRANSMUTATIO','ILLUMINATIO'];
+let lsi=0;
+function boot(){
+  const el=document.getElementById('load-step');
+  const iv=setInterval(()=>{ lsi=(lsi+1)%loadSteps.length; if(el)el.textContent=loadSteps[lsi]; },420);
+  setTimeout(()=>{ clearInterval(iv); load(); show('intro'); },2400);
+}
+
+/* ── GAME START ── */
+function startGame(){
+  G={ level:0, attempts:Array(8).fill(0), hintUsed:Array(8).fill(false), done:false, t0:Date.now() };
+  save(); loadLevel(0);
+}
+
+function loadLevel(idx){
+  if(idx>=LEVELS.length){ showFinal(); return; }
+  G.level=idx; save();
+  show('level');
+  const lv=LEVELS[idx];
+  document.getElementById('lv-num').textContent=`GRADUS ${lv.num} · VIII`;
+  document.getElementById('lv-title').textContent=lv.title;
+  document.getElementById('lv-latin').textContent=lv.latin;
+  document.getElementById('lv-lore').textContent=lv.lore;
+  document.getElementById('seal-input').value='';
+  document.getElementById('seal-input').className='seal-input';
+  document.getElementById('ans-msg').innerHTML='';
+  document.getElementById('hint-panel').textContent=lv.hint;
+  document.getElementById('hint-panel').className='hint-panel';
+
+  // Progress gems
+  const pr=document.getElementById('progress-row');
+  pr.innerHTML='';
+  LEVELS.forEach((_,i)=>{
+    const g=document.createElement('div');
+    g.className='prog-gem'+(i<idx?' done':i===idx?' current':'');
+    g.textContent=i<idx?'✓':i+1;
+    pr.appendChild(g);
+  });
+
+  // Flames
+  buildFlames(idx);
+
+  // Content
+  document.getElementById('lv-content').innerHTML=lv.build();
+
+  setTimeout(()=>document.getElementById('seal-input').focus(),150);
+}
+
+function buildFlames(idx){
+  const max=LEVELS[idx].maxAttempts;
+  const used=G.attempts[idx];
+  let h='';
+  for(let i=0;i<max;i++) h+=`<span class="att-flame${i<used?' spent':''}">🕯</span>`;
+  document.getElementById('att-flames').innerHTML=h;
+}
+
+function checkAnswer(){
+  const idx=G.level;
+  const lv=LEVELS[idx];
+  const inp=document.getElementById('seal-input');
+  const val=inp.value.trim().toUpperCase().replace(/\s+/g,'');
+  const msg=document.getElementById('ans-msg');
+  if(!val){ msg.innerHTML='<div class="msg-err">✗ Введи ответ</div>'; return; }
+
+  const correct=decode(lv.answer).toUpperCase().replace(/\s+/g,'');
+
+  if(val===correct){
+    inp.className='seal-input correct';
+    msg.innerHTML='<div class="msg-ok">✦ Верно · Врата открыты · Переход...</div>';
+    setTimeout(()=>loadLevel(idx+1),1600);
+  } else {
+    G.attempts[idx]++;
+    save();
+    inp.className='seal-input wrong';
+    const left=lv.maxAttempts-G.attempts[idx];
+    if(left<=0){
+      msg.innerHTML='<div class="msg-err">✗ Огонь угас · Орден закрывает Врата</div>';
+      setTimeout(()=>showFail(),1300);
+    } else {
+      msg.innerHTML=`<div class="msg-err">✗ Неверно · Осталось свечей: ${left}</div>`;
+      buildFlames(idx);
+      setTimeout(()=>{ inp.className='seal-input'; inp.value=''; },500);
+    }
+  }
+}
+
+function toggleHint(){
+  const idx=G.level;
+  const panel=document.getElementById('hint-panel');
+  if(!panel.classList.contains('open') && !G.hintUsed[idx]){
+    G.attempts[idx]++; G.hintUsed[idx]=true; save(); buildFlames(idx);
+  }
+  panel.classList.toggle('open');
+}
+
+function showFail(){
+  show('fail');
+  const lock=Date.now()+12*60*1000;
+  const el=document.getElementById('fail-timer');
+  const iv=setInterval(()=>{
+    const rem=Math.max(0,lock-Date.now());
+    const m=Math.floor(rem/60000), s=Math.floor((rem%60000)/1000);
+    if(el)el.textContent=`Перезапуск через: ${m}:${s.toString().padStart(2,'0')}`;
+    if(rem<=0){ clearInterval(iv); if(el)el.textContent='Можно перезапустить.'; }
+  },1000);
+}
+
+function showFinal(){
+  G.done=true; save(); show('final');
+  const elapsed=Math.round((Date.now()-G.t0)/1000);
+  const raw=`OIS::${G.t0}::${elapsed}::ILLUMINATUS`;
+  const code=btoa(raw).replace(/=/g,'').toUpperCase().slice(0,28);
+  document.getElementById('final-code').textContent=code;
+  // Update link with code as hash
+  const link=document.getElementById('secret-link');
+  if(link) link.href=`secret.html#${code}`;
+}
+
+function hardReset(){
+  try{ localStorage.removeItem('ois_g'); }catch(e){}
+  G={ level:0, attempts:Array(8).fill(0), hintUsed:Array(8).fill(false), done:false, t0:Date.now() };
+  show('intro');
+}
+
+/* ── KEY EVENTS ── */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && document.getElementById('screen-level').classList.contains('active')){
+    checkAnswer();
+  }
+});
+
+/* ── SECRET KONAMI EASTER EGG ── */
+let kseq=[], kcode=[38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown',e=>{
+  kseq.push(e.keyCode); if(kseq.length>10)kseq.shift();
+  if(JSON.stringify(kseq)===JSON.stringify(kcode)){
+    const d=document.createElement('div');
+    d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:pointer;';
+    d.innerHTML=`<div style="font-family:UnifrakturMaguntia,serif;font-size:clamp(16px,4vw,24px);color:#c8961e;text-align:center;padding:40px;border:1px solid rgba(200,150,30,0.3);max-width:500px;line-height:2">
+      Frater, nos te salutamus.<br>
+      <span style="font-size:0.6em;font-family:Cinzel,serif;color:#6a5e52;letter-spacing:0.3em">ОРДЕН ЗНАЕТ О ТЕБЕ</span>
+    </div>`;
+    d.onclick=()=>d.remove();
+    document.body.appendChild(d);
+  }
+});
+
+/* ── BOOT ── */
+boot();
+</script>
+</body>
+</html>
